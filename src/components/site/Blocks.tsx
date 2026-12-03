@@ -134,11 +134,11 @@ export function CasesGallery() {
             <div className="grid grid-cols-2">
               <div className="relative aspect-[4/3] overflow-hidden border-r border-border">
                 <span className="absolute left-3 top-3 z-10 rounded-full bg-ink/90 px-3 py-1 text-xs font-semibold text-gold">ANTES</span>
-                <img src={c.beforeImage} alt={c.beforeAlt} width={600} height={450} loading="lazy" className="h-full w-full object-cover" />
+                <img src={c.beforeImage} alt={c.beforeAlt} width={600} height={450} loading="lazy" className={`h-full w-full ${c.fit === "contain" ? "object-contain bg-soft" : "object-cover"}`} />
               </div>
               <div className="relative aspect-[4/3] overflow-hidden">
                 <span className="absolute right-3 top-3 z-10 rounded-full bg-ink/90 px-3 py-1 text-xs font-semibold text-gold">DESPUÉS</span>
-                <img src={c.afterImage} alt={c.afterAlt} width={600} height={450} loading="lazy" className="h-full w-full object-cover" />
+                <img src={c.afterImage} alt={c.afterAlt} width={600} height={450} loading="lazy" className={`h-full w-full ${c.fit === "contain" ? "object-contain bg-soft" : "object-cover"}`} />
               </div>
             </div>
           </article>

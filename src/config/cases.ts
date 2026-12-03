@@ -9,6 +9,8 @@ import antes3 from "@/assets/ANTES_3.jpeg";
 import despues3 from "@/assets/DESPUES_3.jpeg";
 import antes4 from "@/assets/ANTES_4.jpeg";
 import despues4 from "@/assets/DESPUES_4.jpeg";
+import antes5 from "@/assets/ANTES5.jpeg";
+import despues5 from "@/assets/DESPUES5.jpeg";
 
 export type Case = {
   id: string;
@@ -18,6 +20,7 @@ export type Case = {
   afterImage: string;
   beforeAlt: string;
   afterAlt: string;
+  fit?: "cover" | "contain";
 };
 
 export const cases: Case[] = [
@@ -56,5 +59,15 @@ export const cases: Case[] = [
     afterImage: despues4,
     beforeAlt: "Sonrisa antes del tratamiento odontológico",
     afterAlt: "Sonrisa después del tratamiento odontológico",
+  },
+  {
+    id: "case-5",
+    treatment: "Tratamiento estético dental",
+    description: "Mejora de la apariencia de la sonrisa mediante tratamiento odontológico",
+    beforeImage: antes5,
+    afterImage: despues5,
+    beforeAlt: "Sonrisa antes del tratamiento odontológico",
+    afterAlt: "Sonrisa después del tratamiento odontológico",
+    fit: "contain",
   },
 ];

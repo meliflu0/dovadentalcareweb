@@ -17,7 +17,7 @@ export const site = {
   social: {
     instagram: "https://www.instagram.com/odontologiadovadental/",
     facebook: "https://www.facebook.com/profile.php?id=61595472553700",
-    tiktok: "https://www.tiktok.com/@consultorio.odont44",
+    tiktok: "https://www.tiktok.com/@dovadentalcare",
     googleReview: "https://g.page/r/CSQParFdBFfNEBM/review",
   },
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Cl. 4 #16-57, Villavicencio, Meta, Colombia"),

@@ -1,0 +1,1 @@
+import{M as e,t}from"./index-DMH9er_k.js";var n=e(),r=()=>(0,n.jsx)(t,{slug:`ortodoncia-villavicencio`});export{r as component};

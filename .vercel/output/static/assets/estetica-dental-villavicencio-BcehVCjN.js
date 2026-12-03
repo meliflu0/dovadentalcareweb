@@ -1,1 +1,0 @@
-import{k as e,t}from"./index-B07NkYzo.js";var n=e(),r=()=>(0,n.jsx)(t,{slug:`estetica-dental-villavicencio`});export{r as component};

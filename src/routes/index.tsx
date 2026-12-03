@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Award, HeartHandshake, MapPin, ShieldCheck, Sparkles, Smile, Stethoscope, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Award, Facebook, HeartHandshake, Instagram, MapPin, ShieldCheck, Sparkles, Smile, Star, Stethoscope, Users } from "lucide-react";
 import hero from "@/assets/hero.webp";
 import hygiene from "@/assets/hygiene.jpg";
 import nosotros from "@/assets/nosotros.webp";
@@ -10,12 +10,18 @@ import carrusel2 from "@/assets/carrusel_2.webp";
 import carrusel3 from "@/assets/carrusel_3.webp";
 import carrusel4 from "@/assets/carrusel_4.webp";
 import carrusel5 from "@/assets/carrusel5.webm";
+import carrusel6 from "@/assets/carrusel6.webm";
+import carrusel7 from "@/assets/carrusel7.webm";
+import carrusel8 from "@/assets/carrusel_8.jpeg";
+import carrusel9 from "@/assets/carrusel_9.jpeg";
+import carrusel10 from "@/assets/carrusel_10.jpeg";
+import carrusel11 from "@/assets/carrusel_11.jpeg";
 import { featuredServices } from "@/config/services";
 import { homeFaqs } from "@/config/faq";
 import { site } from "@/config/site";
 import { seo } from "@/lib/seo";
 import { WA_MESSAGES } from "@/lib/whatsapp";
-import { ArrowLink, CtaBand, FaqList, Reveal, SectionHeading, WaButton } from "@/components/site/primitives";
+import { ArrowLink, CtaBand, FaqList, Reveal, SectionHeading, TikTokIcon, WaButton } from "@/components/site/primitives";
 import { CasesGallery, DoctorBlock, MissionVision, ReviewsBlock, ServiceCard } from "@/components/site/Blocks";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi as CarouselApiType } from "@/components/ui/carousel";
 
@@ -70,11 +76,30 @@ function Hero() {
             <li>General, estética, ortodoncia e implantes</li>
             <li>Barrio Hacarítama</li>
           </motion.ul>
+          <motion.div {...fade(0.9)} className="mt-10 flex items-center gap-4">
+            <span className="text-sm text-ink-muted/80">Síguenos:</span>
+            <ul className="flex gap-2.5">
+              {socialLinks.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="flex h-10 w-10 items-center justify-center rounded-full border border-ink-border/60 text-ink-muted transition-colors hover:border-gold hover:text-gold-light">
+                    {s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
         </div>
       </div>
     </section>
   );
 }
+
+const socialLinks = [
+  { href: site.social.instagram, label: "Instagram de DOVA Dental Care", icon: <Instagram className="h-4 w-4" /> },
+  { href: site.social.facebook, label: "Facebook de DOVA Dental Care", icon: <Facebook className="h-4 w-4" /> },
+  { href: site.social.tiktok, label: "TikTok de DOVA Dental Care", icon: <TikTokIcon /> },
+  { href: site.social.googleReview, label: "Perfil de Google de DOVA Dental Care", icon: <Star className="h-4 w-4" /> },
+];
 
 const trust = [
   { icon: Award, t: "Más de 14 años de experiencia" },
@@ -91,17 +116,23 @@ const reasons = [
 ];
 
 const carouselItems = [
+  { type: "video", src: carrusel6, alt: "Video del consultorio" },
+  { type: "video", src: carrusel7, alt: "Video del consultorio" },
   { type: "image", src: carrusel1, alt: "Imagen del consultorio 1" },
   { type: "image", src: carrusel2, alt: "Imagen del consultorio 2" },
   { type: "image", src: carrusel3, alt: "Imagen del consultorio 3" },
   { type: "image", src: carrusel4, alt: "Imagen del consultorio 4" },
   { type: "video", src: carrusel5, alt: "Video del consultorio" },
+  { type: "image", src: carrusel8, alt: "Imagen del consultorio 8" },
+  { type: "image", src: carrusel9, alt: "Imagen del consultorio 9" },
+  { type: "image", src: carrusel10, alt: "Imagen del consultorio 10" },
+  { type: "image", src: carrusel11, alt: "Imagen del consultorio 11" },
 ];
 
 function VerticalCarousel() {
   const [api, setApi] = React.useState<CarouselApiType | null>(null);
   const [current, setCurrent] = React.useState(0);
-  const videoRef = React.useRef<HTMLVideoElement | null>(null);
+  const videoRefs = React.useRef<Map<number, HTMLVideoElement>>(new Map());
 
   React.useEffect(() => {
     if (!api) {
@@ -121,14 +152,11 @@ function VerticalCarousel() {
   }, [api]);
 
   React.useEffect(() => {
-    if (!videoRef.current) return;
-
-    const video = videoRef.current;
-    const isVideoSlide = current === 4;
-
-    if (!isVideoSlide && !video.paused) {
-      video.pause();
-    }
+    videoRefs.current.forEach((video, index) => {
+      if (index !== current && !video.paused) {
+        video.pause();
+      }
+    });
   }, [current]);
 
   return (
@@ -154,7 +182,10 @@ function VerticalCarousel() {
                   />
                 ) : (
                   <video
-                    ref={index === 4 ? videoRef : undefined}
+                    ref={(el) => {
+                      if (el) videoRefs.current.set(index, el);
+                      else videoRefs.current.delete(index);
+                    }}
                     src={item.src}
                     controls
                     className="h-full w-full object-contain"

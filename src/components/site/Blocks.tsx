@@ -60,7 +60,7 @@ export function DoctorBlock() {
             <div><dt className="text-ink-muted">Experiencia</dt><dd className="mt-1 font-semibold">{d.experience}</dd></div>
             <div><dt className="flex items-center gap-1.5 text-ink-muted"><GraduationCap className="h-4 w-4 text-gold" />Formación</dt><dd className="mt-1 font-semibold">{d.education}</dd></div>
           </dl>
-          <div className="mt-10"><WaButton message={WA_MESSAGES.doctor}>Agendar cita con el odontólogo Dubbling</WaButton></div>
+          <div className="mt-10"><a href="https://dova.workcodee.com/agendar-cita" target="_blank" rel="noopener noreferrer" className="btn-gold">Agendar cita con el odontólogo Dubbling</a></div>
         </Reveal>
       </div>
     </section>

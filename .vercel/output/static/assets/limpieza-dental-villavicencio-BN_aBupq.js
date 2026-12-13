@@ -1,0 +1,1 @@
+import{M as e,t}from"./index-Dz_Isua_.js";var n=e(),r=()=>(0,n.jsx)(t,{slug:`limpieza-dental-villavicencio`});export{r as component};
